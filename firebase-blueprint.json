@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "description": "User's email address" },
+        "photoURL": { "type": "string", "description": "User's photo URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user was created" }
+      },
+      "required": ["uid", "email"]
+    },
+    "ZiweiChart": {
+      "title": "ZiweiChart",
+      "description": "A Ziwei Dou Shu chart configuration",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner's UID" },
+        "name": { "type": "string", "description": "Name or nickname for the chart" },
+        "reportTone": { "type": "string", "description": "AI 分析語氣" },
+        "birthYear": { "type": "integer", "description": "出生西元年" },
+        "birthMonth": { "type": "integer", "description": "出生月份" },
+        "birthDay": { "type": "integer", "description": "出生日期" },
+        "birthHour": { "type": "string", "description": "出生時辰" },
+        "isLunar": { "type": "boolean", "description": "是否為農曆" },
+        "bodyPalace": { "type": "string" },
+        "ziweiData": { "type": "object", "description": "The 12 cells data" },
+        "generatedContents": { "type": "object", "description": "Cached AI analysis results" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "birthYear", "birthMonth", "birthDay", "birthHour"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/charts/{chartId}": {
+      "schema": "ZiweiChart",
+      "description": "User's saved charts"
+    }
+  }
+}
